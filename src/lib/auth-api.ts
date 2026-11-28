@@ -36,7 +36,7 @@ export async function apiRequest<T>(path: string, options: RequestInit = {}): Pr
 export async function signOut() { return authRequest("/sign-out", {}); }
 
 export async function signInWithGoogle(callbackURL = `${window.location.origin}/dashboard`) {
-  const response = await fetch(`${apiUrl}/api/auth/sign-in/social`, { method: "POST", headers: { "content-type": "application/json" }, credentials: "include", body: JSON.stringify({ provider: "google", callbackURL }) });
+  const response = await fetch(`${apiUrl}/api/auth/sign-in/social`, { method: "POST", headers: { "content-type": "application/json" }, credentials: "include",body: JSON.stringify({ provider: "google", callbackURL, newUserCallbackURL: callbackURL, errorCallbackURL: `${window.location.origin}/sign-in` }) });
   const data: unknown = await response.json().catch(() => null);
   if (!response.ok || !data || typeof data !== "object" || !("url" in data) || typeof data.url !== "string") {
     const message = typeof data === "object" && data && "message" in data && typeof data.message === "string" ? data.message : "Google sign-in is not configured yet.";
