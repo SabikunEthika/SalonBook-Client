@@ -1,0 +1,15 @@
+<svg width="1200" height="800" viewBox="0 0 1200 800" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1200" y2="800" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#9F1239"/>
+      <stop offset="1" stop-color="#F9A8D4"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="800" fill="url(#background)"/>
+  <circle cx="970" cy="150" r="210" fill="#FCE7F3" fill-opacity="0.2"/>
+  <circle cx="160" cy="680" r="260" fill="#FFE4E6" fill-opacity="0.16"/>
+  <path d="M530 540C530 475 582 423 647 423C712 423 764 475 764 540V560H530V540Z" fill="#FFF1F2" fill-opacity="0.9"/>
+  <path d="M594 423V350C594 321 618 297 647 297C676 297 700 321 700 350V423" stroke="#FFF1F2" stroke-width="24" stroke-linecap="round"/>
+  <path d="M584 560V603M710 560V603" stroke="#FFF1F2" stroke-width="18" stroke-linecap="round"/>
+  <text x="600" y="690" text-anchor="middle" fill="#FFF1F2" font-family="Arial, sans-serif" font-size="44" font-weight="700">SalonBook</text>
+</svg>

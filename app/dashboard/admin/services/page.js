@@ -10,6 +10,7 @@ import Loader from "@/components/Loader";
 import ErrorBox from "@/components/dashboard/ErrorBox";
 import StatusBadge from "@/components/dashboard/StatusBadge";
 import ConfirmDialog from "@/components/dashboard/ConfirmDialog";
+import SafeImage from "@/components/SafeImage";
 
 export default function ManageServicesPage() {
   const [search, setSearch] = useState("");
@@ -111,7 +112,7 @@ export default function ManageServicesPage() {
                   <tr key={service._id}>
                     <td className="px-4 py-3">
                       <div className="flex items-center gap-3">
-                        <img
+                        <SafeImage
                           src={service.image}
                           alt={service.serviceName}
                           className="h-12 w-12 rounded-lg object-cover"

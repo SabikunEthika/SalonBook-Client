@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import toast from "react-hot-toast";
 import { apiFetch } from "@/lib/api";
+import SafeImage from "@/components/SafeImage";
 
 export default function ServiceForm({ service }) {
   const router = useRouter();
@@ -154,7 +155,7 @@ export default function ServiceForm({ service }) {
             <p className="mt-1 text-xs text-gray-500">Leave empty to keep the current image.</p>
           )}
           {preview && (
-            <img src={preview} alt="Service preview" className="mt-3 h-40 w-64 rounded-lg object-cover" />
+            <SafeImage key={preview} src={preview} alt="Service preview" className="mt-3 h-40 w-64 rounded-lg object-cover" />
           )}
         </div>
 
