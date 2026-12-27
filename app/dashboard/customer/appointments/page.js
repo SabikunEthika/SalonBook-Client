@@ -11,6 +11,7 @@ import StatusBadge from "@/components/dashboard/StatusBadge";
 import Modal from "@/components/dashboard/Modal";
 import ConfirmDialog from "@/components/dashboard/ConfirmDialog";
 import DetailRow from "@/components/dashboard/DetailRow";
+import SafeImage from "@/components/SafeImage";
 
 export default function CustomerAppointmentsPage() {
   const { data, loading, error, reload } = useApi("/api/appointments/my");
@@ -163,7 +164,7 @@ export default function CustomerAppointmentsPage() {
                   <td className="px-4 py-3">
                     <div className="flex min-w-48 items-center gap-3">
                       {appointment.service?.image ? (
-                        <img
+                        <SafeImage
                           src={appointment.service.image}
                           alt={appointment.service.serviceName || "Salon service"}
                           className="h-12 w-12 rounded-lg object-cover"

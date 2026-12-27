@@ -9,6 +9,7 @@ import { formatPrice } from "@/lib/format";
 import { useRequireAuth } from "@/lib/useRequireAuth";
 import Loader from "@/components/Loader";
 import BookingForm from "@/components/BookingForm";
+import SafeImage from "@/components/SafeImage";
 
 export default function ServiceDetailsPage() {
   const { id } = useParams();
@@ -73,7 +74,7 @@ export default function ServiceDetailsPage() {
       </Link>
 
       <div className="mt-4 grid gap-8 md:grid-cols-2">
-        <img
+        <SafeImage
           src={service.image}
           alt={service.serviceName}
           className="h-72 w-full rounded-2xl object-cover md:h-full"

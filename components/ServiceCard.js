@@ -1,11 +1,12 @@
 import Link from "next/link";
 import { FaClock } from "react-icons/fa";
 import { formatPrice } from "@/lib/format";
+import SafeImage from "@/components/SafeImage";
 
 export default function ServiceCard({ service }) {
   return (
     <div className="flex flex-col overflow-hidden rounded-2xl bg-white shadow-sm transition hover:shadow-md">
-      <img
+      <SafeImage
         src={service.image}
         alt={service.serviceName}
         className="h-48 w-full object-cover"
