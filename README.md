@@ -1,44 +1,67 @@
 # SalonBook Client
 
-Responsive Next.js frontend for discovering salon services, requesting appointments, managing dashboards, and paying for confirmed bookings.
+SalonBook is a responsive salon appointment booking platform. Customers can browse services, request appointments, monitor status, and pay confirmed bookings. Administrators can manage services, appointments, customers, and verified Stripe transactions.
 
-## Features
+## Important features
 
-- Salon homepage, service search, category filters, and price sorting
-- Authenticated service details and customer appointment booking
-- Separate customer and administrator dashboards
-- Service, appointment, user, profile, and transaction management
-- Stripe Checkout redirects and webhook-aware payment status
-- Responsive layout, loading states, accessible inline errors, and global toast notifications
+- Responsive salon-themed public pages
+- Better Auth email/password and Google authentication
+- Role-based customer and administrator dashboards
+- Service search, category filtering, and price sorting
+- Customer appointment history, cancellation, and Stripe Checkout
+- Admin service CRUD, status controls, appointment moderation, and user blocking
+- ImgBB image uploads and toast notifications
+- Protected routes with server-side authorization
 
-## Stack
+## Technology stack
 
-Next.js, React, TypeScript, CSS, Better Auth, Express REST API, Stripe, MongoDB, ImgBB.
+- Next.js 16 and React 19
+- Better Auth with MongoDB adapter and JWT plugin
+- Tailwind CSS
+- Express REST API
+- Stripe Checkout
+- ImgBB image hosting
 
-## Local setup
+## Local installation
 
 ```bash
 npm install
-copy .env.example .env.local # Windows
-# cp .env.example .env.local # macOS/Linux
+copy .env.example .env.local
 npm run dev
 ```
 
-The client runs on `http://localhost:3000` and expects the API at `NEXT_PUBLIC_API_URL`.
+Open `http://localhost:3000` in your browser. The server repository should be running separately on `http://localhost:5000`.
 
 ## Environment variables
 
-Set this name only; never commit the value:
+Create `.env.local` locally or configure these names in Vercel. Never commit secret values.
 
-`NEXT_PUBLIC_API_URL`
+```text
+BETTER_AUTH_SECRET
+BETTER_AUTH_URL
+NEXT_PUBLIC_APP_URL
+NEXT_PUBLIC_API_URL
+MONGODB_URI
+GOOGLE_CLIENT_ID
+GOOGLE_CLIENT_SECRET
+IMGBB_API_KEY
+```
 
-For production, set it to the deployed server URL, for example `https://your-api.example.com`.
+For Google OAuth, add the production client origin and Better Auth callback URL to the Google Cloud OAuth client. For local development, use the local client URL configured in `BETTER_AUTH_URL`.
 
-## Production deployment
+## Deployment
 
-Deploy the client repository to Vercel with the project root set to this repository. Use `npm run build` as the build command, keep the default Next.js output, and add `NEXT_PUBLIC_API_URL` in the Production environment. Redeploy after changing environment variables. Verify `/`, `/services`, `/sign-in`, and `/dashboard` after deployment.
+1. Import this repository into Vercel.
+2. Deploy the final branch and use the Next.js preset.
+3. Add every variable listed above under Project Settings → Environment Variables.
+4. Set `NEXT_PUBLIC_API_URL` to the deployed server API origin.
+5. Set `BETTER_AUTH_URL` and `NEXT_PUBLIC_APP_URL` to the deployed client origin.
+6. Add the production Google OAuth origin and callback URL.
+7. Redeploy after changing environment variables.
 
-## Repositories
+## Repositories and live site
 
-- Client: https://github.com/SabikunEthika/SalonBook-Client
-- Server: https://github.com/SabikunEthika/SalonBook-Server
+- Client: [SalonBook-Client](https://github.com/SabikunEthika/SalonBook-Client)
+- Server: [SalonBook-Server](https://github.com/SabikunEthika/SalonBook-Server)
+- Live client: [salon-book-client-gilt.vercel.app](https://salon-book-client-gilt.vercel.app/)
+- Live server: configure after the API deployment is finalized.
