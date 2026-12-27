@@ -66,7 +66,6 @@ export default function DashboardLayout({ children }) {
   useEffect(() => {
     if (!userId) return;
     let ignore = false;
-    setError("");
     apiFetch("/api/me", { auth: true })
       .then((data) => {
         if (!ignore) setMe(data);
@@ -78,6 +77,11 @@ export default function DashboardLayout({ children }) {
       ignore = true;
     };
   }, [userId, retryKey]);
+
+  function retryProfile() {
+    setError("");
+    setRetryKey((key) => key + 1);
+  }
 
   useEffect(() => {
     if (ready && section !== me.role) {
@@ -98,7 +102,7 @@ export default function DashboardLayout({ children }) {
     return (
       <div className="flex min-h-screen items-center justify-center p-6">
         <div className="w-full max-w-md">
-          <ErrorBox message={error} onRetry={() => setRetryKey((key) => key + 1)} />
+          <ErrorBox message={error} onRetry={retryProfile} />
         </div>
       </div>
     );

@@ -19,11 +19,7 @@ export default function PaymentSuccess() {
 
   useEffect(() => {
     if (!userId) return;
-    if (!sessionId) {
-      setState("error");
-      setMessage("Missing payment session information.");
-      return;
-    }
+    if (!sessionId) return;
 
     let cancelled = false;
     let attempts = 0;
@@ -57,7 +53,7 @@ export default function PaymentSuccess() {
     };
   }, [userId, sessionId]);
 
-  if (isPending || !session || state === "checking") {
+  if (isPending || !session) {
     return <Loader label="Confirming your payment..." />;
   }
 
@@ -69,6 +65,20 @@ export default function PaymentSuccess() {
       Go to My Appointments
     </Link>
   );
+
+  if (!sessionId) {
+    return (
+      <section className="mx-auto max-w-xl px-4 py-20 text-center">
+        <h1 className="text-3xl font-bold text-red-700">Missing payment session</h1>
+        <p className="mt-3 text-gray-600">We could not find the Stripe payment session information.</p>
+        {link}
+      </section>
+    );
+  }
+
+  if (state === "checking") {
+    return <Loader label="Confirming your payment..." />;
+  }
 
   return (
     <section className="mx-auto max-w-xl px-4 py-20 text-center">

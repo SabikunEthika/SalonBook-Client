@@ -1,31 +1,13 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
-import { apiFetch } from "@/lib/api";
+import { useApi } from "@/lib/useApi";
 import Loader from "../Loader";
 import ServiceCard from "../ServiceCard";
 
 export default function FeaturedServices() {
-  const [services, setServices] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState("");
-
-  const load = useCallback(async () => {
-    setLoading(true);
-    setError("");
-    try {
-      setServices(await apiFetch("/api/services?limit=6"));
-    } catch (err) {
-      setError(err.message);
-    } finally {
-      setLoading(false);
-    }
-  }, []);
-
-  useEffect(() => {
-    load();
-  }, [load]);
+  const { data, loading, error, reload } = useApi("/api/services?limit=6", { auth: false });
+  const services = data || [];
 
   return (
     <section className="mx-auto max-w-7xl px-4 py-16">
@@ -45,7 +27,10 @@ export default function FeaturedServices() {
         ) : error ? (
           <div className="rounded-xl bg-red-50 p-6 text-center">
             <p className="text-red-700">{error}</p>
-            <button onClick={load} className="mt-3 rounded-lg bg-rose-600 px-4 py-2 text-sm font-semibold text-white">
+            <button
+              onClick={reload}
+              className="mt-3 rounded-lg bg-rose-600 px-4 py-2 text-sm font-semibold text-white"
+            >
               Try again
             </button>
           </div>
